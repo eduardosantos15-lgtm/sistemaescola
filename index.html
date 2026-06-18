@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Avaliações</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>📚 Sistema de Lançamento de Avaliações</h1>
+<p>Controle das avaliações por turma</p>
+</header>
+<div class="container">
+<form id="formulario">
+<label>Professor</label>
+<input
+type="text"
+id="professor"
+placeholder="Digite seu nome"
+required>
+<label>Componente Curricular</label>
+<select id="componente" required>
+<option value="">Selecione</option>
+<option>ARTE</option>
+<option>ARTE II</option>
+<option>BIOLOGIA</option>
+<option>BIOLOGIA II</option>
+<option>BIOLOGIA STB</option>
+<option>CIDADANIA E CIVISMO</option>
+<option>CIÊNCIAS</option>
+<option>EDUCAÇÃO DIGITAL</option>
+<option>EDUCAÇÃO FINANCEIRA</option>
+<option>EDUCAÇÃO FÍSICA</option>
+<option>ENSINO RELIGIOSO</option>
+<option>FILOSOFIA</option>
+<option>FILOSOFIA ATF</option>
+<option>FÍSICA</option>
+<option>FÍSICA II</option>
+<option>FÍSICA III</option>
+<option>GEOGRAFIA</option>
+<option>GEOGRAFIA DO PR</option>
+<option>HISTÓRIA</option>
+<option>HISTÓRIA DO PR</option>
+<option>HISTÓRIA I</option>
+<option>INGLÊS</option>
+<option>INGLÊS I</option>
+<option>LÍNGUA PORTUGUESA</option>
+<option>LITERATURA PT</option>
+<option>MATEMÁTICA</option>
+<option>MATEMÁTICA II</option>
+<option>MATEMÁTICA RP</option>
+<option>PROJETO DE VIDA</option>
+<option>QUÍMICA</option>
+<option>QUÍMICA I</option>
+<option>QUÍMICA TC</option>
+<option>REC MAT</option>
+<option>REC PORT</option>
+<option>REDAÇÃO E LEITURA</option>
+<option>ROBÓTICA</option>
+<option>SOCIOLOGIA</option>
+<option>SOCIOLOGIA GC</option>
+</select>
+<label>Turma</label>
+<select id="turma" required>
+<option value="">Selecione</option>
+<option>6A</option>
+<option>6B</option>
+<option>7A</option>
+<option>7B</option>
+<option>8A</option>
+<option>8B</option>
+<option>8C</option>
+<option>9A</option>
+<option>9B</option>
+<option>1A</option>
+<option>1B</option>
+<option>2A</option>
+<option>2B</option>
+<option>3A</option>
+<option>3B</option>
+</select>
+<label>Data da Avaliação</label>
+<input
+type="date"
+id="data"
+required>
+<label>Tipo de Avaliação</label>
+<select id="tipo">
+<option>Prova</option>
+<option>Trabalho</option>
+<option>Atividade Avaliativa</option>
+<option>Seminário</option>
+<option>Recuperação</option>
+<option>Pesquisa</option>
+</select>
+<label>Observações</label>
+<textarea
+id="observacao"
+rows="4"
+placeholder="Opcional"></textarea>
+<button type="submit">
+💾 Salvar Avaliação
+</button>
+</form>
+<br>
+<a href="relatorio.html" class="botao">
+📊 Abrir Relatório
+</a>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

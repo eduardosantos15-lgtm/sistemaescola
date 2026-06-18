@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Relatório de Avaliações</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+<h1>📊 Relatório de Avaliações</h1>
+
+<p>Acompanhamento das avaliações cadastradas</p>
+
+</header>
+
+<div class="container">
+
+<h2>Filtros</h2>
+
+<input
+type="text"
+id="pesquisa"
+placeholder="Pesquisar por professor, turma ou componente">
+
+<br><br>
+
+<table id="tabela">
+
+<thead>
+
+<tr>
+
+<th>Professor</th>
+<th>Componente</th>
+<th>Turma</th>
+<th>Data</th>
+<th>Tipo</th>
+<th>Observação</th>
+<th>Ações</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+</tbody>
+
+</table>
+
+<br>
+
+<button onclick="window.print()">
+
+🖨️ Imprimir Relatório
+
+</button>
+
+<br><br>
+
+<a href="index.html" class="botao">
+
+⬅️ Voltar
+
+</a>
+
+</div>
+
+<script>
+
+let avaliacoes =
+JSON.parse(localStorage.getItem("avaliacoes")) || [];
+
+const tbody =
+document.querySelector("tbody");
+
+function carregarTabela(lista){
+
+tbody.innerHTML="";
+
+lista.forEach((item,indice)=>{
+
+tbody.innerHTML +=`
+
+<tr>
+
+<td>${item.professor}</td>
+
+<td>${item.componente}</td>
+
+<td>${item.turma}</td>
+
+<td>${item.data}</td>
+
+<td>${item.tipo}</td>
+
+<td>${item.observacao}</td>
+
+<td>
+
+<button onclick="excluir(${indice})">
+
+🗑️
+
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+}
+
+carregarTabela(avaliacoes);
+
+function excluir(indice){
+
+if(confirm("Deseja excluir esta avaliação?")){
+
+avaliacoes.splice(indice,1);
+
+localStorage.setItem(
+"avaliacoes",
+JSON.stringify(avaliacoes)
+);
+
+carregarTabela(avaliacoes);
+
+}
+
+}
+
+document
+.getElementById("pesquisa")
+.addEventListener("keyup",function(){
+
+const texto =
+this.value.toLowerCase();
+
+// ... (código anterior do filtro)
+        const resultado = dados.filter(item => 
+            item.professor.toLowerCase().includes(texto) || 
+            item.componente.toLowerCase().includes(texto) || 
+            item.turma.toLowerCase().includes(texto)
+        );
+
+        carregarTabela(resultado);
+    }); // Fecha o addEventListener corretamente
+</script> 
+
+<script type="module">
+    // 1. Importações do Firebase
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    // 2. Configuração do seu Firebase (suas chaves)
+    // const firebaseConfig = { ... };
+  // 2. Configuração do seu Firebase
+  const firebaseConfig = {
+    apiKey: "AIzaSyCXGRI7bpZkTmsFe92K-uXrS4ymIYKao3Y",
+    authDomain: "albericoavaliacoes.firebaseapp.com",
+    projectId: "albericoavaliacoes",
+    storageBucket: "albericoavaliacoes.firebasestorage.app",
+    messagingSenderId: "573646776271",
+    appId: "1:573646776271:web:a7b59868b3466c7f5494ba"
+  };
+
+  // 3. Inicialização dos serviços
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // ==========================================
+  // O SEU CÓDIGO DO APP CONTINUA AQUI EMBAIXO:
+  // ==========================================
+
+</script>
+</body>
+</html>

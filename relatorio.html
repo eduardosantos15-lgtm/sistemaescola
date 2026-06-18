@@ -182,7 +182,45 @@ this.value.toLowerCase();
   // ==========================================
   // O SEU CÓDIGO DO APP CONTINUA AQUI EMBAIXO:
   // ==========================================
+// Seleciona o corpo da tabela no seu HTML (ajuste para bater com o nome da sua tabela, se precisar)
+const tabelaCorpo = document.querySelector("tbody") || document.querySelector("table");
 
+async function carregarDadosDaNuvem() {
+  try {
+    // Puxa todos os documentos da coleção "avaliacoes" do seu Firebase
+    const querySnapshot = await getDocs(collection(db, "avaliacoes"));
+    
+    // Limpa a tabela para não duplicar se a página recarregar
+    if (tabelaCorpo) tabelaCorpo.innerHTML = ""; 
+
+    querySnapshot.forEach((doc) => {
+      const item = doc.data();
+      
+      // Cria a linha da tabela dinamicamente com os dados da nuvem
+      const linha = document.createElement("tr");
+      
+      linha.innerHTML = `
+        <td>${item.professor || ''}</td>
+        <td>${item.componente || ''}</td>
+        <td>${item.turma || ''}</td>
+        <td>${item.data || ''}</td>
+        <td>${item.tipo || ''}</td>
+        <td>${item.observacao || ''}</td>
+        <td>
+          <button onclick="this.parentElement.parentElement.remove()" style="color: red; border: none; background: none; cursor: pointer;">❌</button>
+        </td>
+      `;
+      
+      if (tabelaCorpo) tabelaCorpo.appendChild(linha);
+    });
+  } catch (erro) {
+    console.error("Erro ao buscar dados do Firebase:", erro);
+  }
+}
+
+// Executa a função para carregar tudo assim que a página abre
+carregarDadosDaNuvem();
 </script>
+
 </body>
 </html>
